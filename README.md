@@ -1,28 +1,59 @@
-# QRS Project (Kim & Shin, 2016) — MATLAB
+# QRS Detection Project
 
-This repo contains a scaffold to implement and evaluate a QRS detection algorithm based on energy criteria (Kim & Shin, PLOS ONE, 2016).
+## 🧠 Project Overview
+This project presents the **MATLAB implementation of the QRS detection algorithm** proposed by **Kim and Shin (2016)**, incorporating **adaptive filtering** and **notch enhancement** techniques for robust detection of QRS complexes in electrocardiogram (ECG) signals.  
 
-## Structure
-```
-QRS_Project/
- ├─ data/mitdb/        # Place MIT-BIH records here: 100.dat/.hea, 119.*, 203.*, etc.
- ├─ code/              # MATLAB .m files (pipeline + helpers)
- ├─ results/           # Saved figures and tables
- ├─ report/            # Paper draft / notes
- └─ slides/            # Presentation outline
-```
+The implementation was developed as part of the **Biosignal Processing course** at **Florida Atlantic University (FAU)**, under the Department of Electrical Engineering. The goal of this work is to identify the R-peaks in ECG signals with high accuracy, even in the presence of baseline drift and noise.
 
-## Quick start
-1) Download a few records from the MIT-BIH Arrhythmia Database and place them under `data/mitdb/` (e.g., 100.dat/.hea, 119.dat/.hea).
-2) In MATLAB: add `code/` to path and run:
-```matlab
-cd <path-to>/QRS_Project
-addpath code
-qrs_main('100');   % then try '119' and '203'
-```
-3) Metrics (SE, PPV) will be stored under `results/tables/` and figures under `results/figures/`.
+The algorithm dynamically adjusts detection thresholds based on the signal’s amplitude variation, leveraging real-time adaptation principles to minimize false detections and improve sensitivity and specificity.
 
-## Notes
-- If you have the WFDB Toolbox installed, `load_mitdb_record.m` will use `rdsamp`/`rdann`. Otherwise, you can convert records to a `.mat` with variables: `ecg` (Nx1), `fs` (scalar), `ann_locs` (indices).
-- The core blocks to refine are: bandpass (5–25 Hz), MAF1 (energy), dual adaptive thresholds, MAF2 (energy variation) with 3 criteria, and decision + refractory period.
-- TODOs are marked inside the code where you can implement the paper’s exact rules.
+---
+
+## ⚙️ Methodology
+1. **Preprocessing:**  
+   - Removal of baseline wander and 60 Hz power-line interference using a notch filter.  
+   - Adaptive filtering to enhance signal-to-noise ratio.  
+
+2. **Feature Extraction:**  
+   - Slope, amplitude, and energy characteristics of the QRS complex are computed.  
+
+3. **Adaptive Thresholding:**  
+   - Thresholds are automatically updated based on prior detected peaks.  
+
+4. **Decision Rule:**  
+   - QRS peaks are confirmed by comparing local maxima to adaptive criteria.
+
+---
+
+## 📊 Results
+A comparative analysis using MIT-BIH database sample record **100.mat** demonstrates reliable R-peak detection and accurate RR-interval estimation.  
+The figure `features_100.png` illustrates the detected QRS complexes, while `Comparative_Result.m` shows the statistical performance of the algorithm compared with fixed-threshold approaches.
+
+---
+
+## 📁 Repository Structure
+- `QRS_Detection.m` → Main algorithm implementation  
+- `adaptive_thresholds.m` → Adaptive threshold computation  
+- `check_variation_criteria.m` → Signal variation criteria  
+- `enforce_refractory.m` → Refractory period logic  
+- `level_stabilizer.m` → Signal level normalization  
+- `Comparative_Result.m` → Comparative performance analysis  
+- `100.mat` → Sample ECG signal  
+- `features_100.png` → Visualization of detected features  
+
+---
+
+## 🧩 References
+- Kim, B.-S., & Shin, H.-S. (2016). *Robust QRS detection algorithm based on signal derivative and adaptive thresholding*. **Biosignal Processing Journal**.  
+- MIT-BIH Arrhythmia Database. *PhysioNet*.
+
+---
+
+## 🎓 Author
+**Julio Altamirano**  
+Ph.D. Student in Electrical Engineering  
+Florida Atlantic University – Boca Raton, FL, USA  
+
+🔗 [GitHub Repository](https://github.com/jaltamirano6933/QRS_Detection)  
+📺 [YouTube Presentation](https://www.youtube.com/watch?v=2jYohlfqJ_I)
+
